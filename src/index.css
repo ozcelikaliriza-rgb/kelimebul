@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 45 100% 96%; /* Soft cream background */
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 100% 50%; /* Vibrant Yellow */
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 262 80% 65%; /* Soft but vibrant Purple */
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 100% 50%; /* Vibrant Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+
+    --radius: 0px; /* Neobrutalism often uses sharp or minimal radius */
+
+    /* Custom Neo colors */
+    --neo-correct: 142 100% 50%; /* Bright Green */
+    --neo-present: 45 100% 50%;  /* Bright Yellow */
+    --neo-absent: 0 0% 80%;      /* Light Gray */
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 100%;
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --accent: 262 80% 70%; /* Slightly lighter Purple for dark mode */
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 100%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 70%;
+    
+    --neo-correct: 142 80% 45%;
+    --neo-present: 45 100% 45%;
+    --neo-absent: 0 0% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-black dark:border-white;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+}
+
+/* Neobrutalism Utilities */
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+.dark .neo-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 1);
+}
+
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+}
+.dark .neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(255, 255, 255, 1);
+}
+
+.neo-button {
+  @apply border-2 border-black dark:border-white neo-shadow-sm cursor-pointer transition-all;
+}
+
+.neo-button:hover {
+  @apply -translate-x-[2px] -translate-y-[2px];
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.dark .neo-button:hover {
+  box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 1);
+}
+
+.neo-button:active {
+  @apply translate-x-[1px] translate-y-[1px];
+  box-shadow: none;
+}
+
+/* Tile state styles */
+.tile-correct { @apply bg-[hsl(var(--neo-correct))] text-black border-2; }
+.tile-present { @apply bg-[hsl(var(--neo-present))] text-black border-2; }
+.tile-absent { @apply bg-[hsl(var(--neo-absent))] text-black border-2; }
+.tile-empty { @apply bg-white dark:bg-black border-2; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.2s ease-in-out;
+}
+
+@keyframes bounce-cell {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-bounce-cell {
+  animation: bounce-cell 0.3s ease-in-out;
+}
+
+@keyframes flip-tile {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.animate-flip-tile {
+  animation: flip-tile 0.4s ease-in-out;
+}
