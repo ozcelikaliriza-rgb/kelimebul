@@ -216,6 +216,22 @@ const Index = () => {
                   >
                     X
                   </a>
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neo-button px-4 py-2 bg-[#1877F2] text-white text-xs font-black uppercase"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neo-button px-4 py-2 bg-[#0077B5] text-white text-xs font-black uppercase"
+                  >
+                    LinkedIn
+                  </a>
                 </div>
               </div>
             </div>
