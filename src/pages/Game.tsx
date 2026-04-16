@@ -22,18 +22,13 @@ const Index = () => {
   const { mode, cycleTheme, colorBlind, toggleColorBlind } = useThemeContext();
   const [selectedMode, setSelectedMode] = useState<GameMode>("standard");
 
+
   // Auto-focus for immediate typing
   useEffect(() => {
     window.focus();
   }, [game.currentLevelIndex]);
 
-  
-// Auto-focus for immediate typing
-  useEffect(() => {
-    window.focus();
-  }, [game.currentLevelIndex]);
 
-  // YENİ KOD BURAYA GELECEK:
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -98,8 +93,11 @@ const Index = () => {
           </div>
 
           <div className="flex flex-col items-center gap-2 sm:gap-4 mt-8">
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tighter text-foreground uppercase italic scale-105 sm:scale-110">KelimeBul</h1>
-            <p className="text-[10px] sm:text-sm font-bold bg-secondary px-3 py-1 border-2 border-black dark:border-white neo-shadow-sm rotate-1">
+            <h1 className="text-6xl sm:text-8xl font-black tracking-tighter text-foreground uppercase italic scale-105 sm:scale-110 flex flex-col items-center leading-[0.8]">
+              <span>Kelime</span>
+              <span className="text-accent">Bul</span>
+            </h1>
+            <p className="text-[10px] sm:text-sm font-bold bg-secondary px-3 py-1 border-2 border-black dark:border-white neo-shadow-sm rotate-1 mt-6 sm:mt-10">
               4-8 HARFLİ KELİMELERİ BUL!
             </p>
           </div>
@@ -152,8 +150,8 @@ const Index = () => {
 
     const solvedCount = game.results.filter((r) => r.solved).length;
     const shareText = isSuddenDeath
-      ? `Wordle TR'de ${formatTime(game.elapsedSeconds)} sürede ${game.totalWordsGuessed} kelime bildim! Sen de dene:\n\n${emojiGrid}`
-      : `Wordle TR'de ${formatTime(game.elapsedSeconds)} sürede ${solvedCount} kelime bildim! Sen de dene:\n\n${emojiGrid}`;
+      ? `KelimeBul'da ${formatTime(game.elapsedSeconds)} sürede ${game.totalWordsGuessed} kelime bildim! Sen de dene:\n\n${emojiGrid}`
+      : `KelimeBul'da ${formatTime(game.elapsedSeconds)} sürede ${solvedCount} kelime bildim! Sen de dene:\n\n${emojiGrid}`;
 
     const encodedText = encodeURIComponent(shareText);
     const shareUrl = encodeURIComponent(window.location.href);
@@ -168,6 +166,22 @@ const Index = () => {
           exit="exit"
           className="flex min-h-[100dvh] flex-col items-center justify-between bg-background px-4 py-8 overflow-y-auto"
         >
+          {/* Utility row for results screen */}
+          <div className="absolute top-0 left-0 w-full p-6 flex justify-end items-center gap-3">
+            <HowToPlayModal />
+            <button
+              onClick={toggleColorBlind}
+              title="Renk körlüğü modu"
+              className={cn(
+                "neo-button w-10 h-10 flex items-center justify-center transition-all",
+                colorBlind ? "bg-foreground text-background" : "bg-white dark:bg-black"
+              )}
+            >
+              <Eye className="w-5 h-5" />
+            </button>
+            <ThemeToggle mode={mode} onCycle={cycleTheme} />
+          </div>
+
           <div className="flex-1 flex flex-col items-center justify-center gap-6 w-full max-w-xs">
             <div className="bg-white dark:bg-black border-[4px] border-black dark:border-white p-6 neo-shadow w-full flex flex-col items-center gap-4">
               <h1 className="text-4xl font-black text-foreground uppercase italic italic text-center leading-none">
@@ -259,7 +273,12 @@ const Index = () => {
       {/* Header */}
       <header className="flex items-center justify-between w-full max-w-lg px-3 py-4">
         <div className="flex flex-col">
-          <h1 className="text-xl sm:text-2xl font-black italic uppercase tracking-tighter text-foreground leading-none">Wordle TR</h1>
+          <button 
+            onClick={game.restartGame}
+            className="text-xl sm:text-2xl font-black italic uppercase tracking-tighter text-foreground leading-none hover:opacity-80 transition-opacity"
+          >
+            KelimeBul
+          </button>
           <div className="flex items-center gap-2 mt-1">
             <span className="text-[11px] font-black uppercase bg-white dark:bg-black px-1.5 py-0.5 border-2 border-black dark:border-white neo-shadow-sm">
               Seviye {game.currentLevelIndex + 1}
@@ -306,6 +325,16 @@ const Index = () => {
             {timerDisplay}
           </span>
           <HowToPlayModal />
+          <button
+            onClick={toggleColorBlind}
+            title="Renk körlüğü modu"
+            className={cn(
+              "neo-button w-9 h-9 flex items-center justify-center transition-all",
+              colorBlind ? "bg-foreground text-background" : "bg-white dark:bg-black"
+            )}
+          >
+            <Eye className="w-4 h-4" />
+          </button>
           <ThemeToggle mode={mode} onCycle={cycleTheme} />
         </div>
       </header>

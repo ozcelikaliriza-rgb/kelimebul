@@ -86,19 +86,19 @@ const HowToPlayModal = () => {
             </h3>
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-4">
-                <ExampleTile letter="K" variant="correct" />
+                <div className="w-10 h-10 flex items-center justify-center font-black text-base uppercase bg-[hsl(142,100%,50%)] text-black border-2 border-black neo-shadow-sm">K</div>
                 <span className="text-sm font-black uppercase">
-                  <span className="text-[hsl(var(--neo-correct))]">Yeşil:</span> Harf doğru yerde.
+                  <span className="text-[#00e600] dark:text-[#00ff00]">Yeşil:</span> Harf doğru yerde.
                 </span>
               </div>
               <div className="flex items-center gap-4">
-                <ExampleTile letter="E" variant="present" />
+                <div className="w-10 h-10 flex items-center justify-center font-black text-base uppercase bg-[hsl(45,100%,50%)] text-black border-2 border-black neo-shadow-sm">E</div>
                 <span className="text-sm font-black uppercase">
-                  <span className="text-[hsl(var(--neo-present))]">Sarı:</span> Harf var, yeri yanlış.
+                  <span className="text-[#e6b800] dark:text-[#ffcc00]">Sarı:</span> Harf var, yeri yanlış.
                 </span>
               </div>
               <div className="flex items-center gap-4">
-                <ExampleTile letter="L" variant="absent" />
+                <div className="w-10 h-10 flex items-center justify-center font-black text-base uppercase bg-[hsl(0,0%,80%)] text-black border-2 border-black neo-shadow-sm">L</div>
                 <span className="text-sm font-black uppercase opacity-60">
                   <span>Gri:</span> Harf kelimede yok.
                 </span>
@@ -111,8 +111,33 @@ const HowToPlayModal = () => {
             <h3 className="text-lg font-black uppercase mb-1 flex items-center gap-2 text-accent">
               <span className="p-1 bg-accent border-[1px] border-black">👁️</span> Renk Körlüğü Modu
             </h3>
-            <p className="text-xs font-bold leading-relaxed">
-              Renkleri ayırt etmekte zorlanan oyuncular için özel semboller ve yüksek kontrastlı renkler sağlar. Göz ikonuna tıklayarak açabilirsin.
+            <p className="text-xs font-bold leading-relaxed mb-4">
+              Renkleri ayırt etmekte zorlanan oyuncular için özel semboller ve <span className="text-accent">yüksek kontrastlı</span> renkler sağlar.
+            </p>
+            
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 flex items-center justify-center font-black text-xs uppercase bg-[hsl(210,100%,50%)] text-black border-2 border-black neo-shadow-sm relative">
+                  K
+                  <div className="w-2 h-2 absolute bottom-0.5 right-0.5 bg-black rounded-full" />
+                </div>
+                <span className="text-sm font-black uppercase">
+                  <span className="text-[hsl(210,100%,50%)]">Mavi:</span> Harf doğru yerde.
+                </span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 flex items-center justify-center font-black text-xs uppercase bg-[hsl(30,100%,50%)] text-black border-2 border-black neo-shadow-sm relative">
+                  E
+                  <div className="w-1.5 h-1.5 absolute bottom-0.5 right-0.5 border-2 border-black rounded-full" />
+                </div>
+                <span className="text-sm font-black uppercase">
+                  <span className="text-[hsl(30,100%,50%)]">Turuncu:</span> Harf var, yeri yanlış.
+                </span>
+              </div>
+            </div>
+            
+            <p className="text-[10px] font-black uppercase text-accent mt-4">
+              Göz ikonuna tıklayarak açabilirsin.
             </p>
           </section>
 

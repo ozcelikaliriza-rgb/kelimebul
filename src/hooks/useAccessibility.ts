@@ -13,13 +13,14 @@ export function useAccessibility() {
     const root = document.documentElement;
     if (enabled) {
       root.classList.add("colorblind");
-      // CSS değişkenlerini doğrudan buraya yazalım, yan dosyalara bağımlılık kalmasın
-      root.style.setProperty("--tile-correct", "24 95% 53%");
-      root.style.setProperty("--tile-present", "210 79% 46%");
+      // Yeşil -> Mavi (Correct)
+      root.style.setProperty("--neo-correct", "210 100% 50%");
+      // Sarı -> Turuncu (Present)
+      root.style.setProperty("--neo-present", "30 100% 50%");
     } else {
       root.classList.remove("colorblind");
-      root.style.removeProperty("--tile-correct");
-      root.style.removeProperty("--tile-present");
+      root.style.removeProperty("--neo-correct");
+      root.style.removeProperty("--neo-present");
     }
   }, []);
 
